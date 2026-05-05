@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- TASKS PAGE -->
+  <div id="todoPage" class="page active">
+    <div class="page-top">
+      <div class="page-title-group">
+        <span class="dot"></span>
+        <h1 class="page-title">Tasks</h1>
+      </div>
+      <nav class="top-nav">
+        <button class="nav-link active-nav" onclick="showPage('todoPage')">Active</button>
+        <button class="nav-link" onclick="showPage('historyPage')">History</button>
+      </nav>
+    </div>
+
+    <div class="count-row">
+      <span id="taskCount" class="task-count">0 tasks</span>
+      <button class="add-btn" onclick="openAddModal()">+ new</button>
+    </div>
+
+    <div class="list-area" id="taskList"></div>
+    <div id="emptyMsg" class="empty-msg">
+      <span class="empty-icon">○</span>
+      <span>Nothing here yet.</span>
+    </div>
+  </div>
+
+  <!-- HISTORY PAGE -->
+  <div id="historyPage" class="page">
+    <div class="page-top">
+      <div class="page-title-group">
+        <span class="dot dot-muted"></span>
+        <h1 class="page-title">History</h1>
+      </div>
+      <nav class="top-nav">
+        <button class="nav-link" onclick="showPage('todoPage')">Active</button>
+        <button class="nav-link active-nav" onclick="showPage('historyPage')">History</button>
+      </nav>
+    </div>
+
+    <div class="list-area" id="historyList"></div>
+    <div id="historyEmptyMsg" class="empty-msg">
+      <span class="empty-icon">○</span>
+      <span>No history yet.</span>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modalTitle" class="modal-title">New task</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="field-group">
+        <label for="taskInput">What needs to be done?</label>
+        <input type="text" id="taskInput" placeholder="Task name…" />
+      </div>
+      <div class="field-group">
+        <label for="dueDateInput">Due date <span class="optional">(optional)</span></label>
+        <input type="date" id="dueDateInput" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn-solid" onclick="saveTask()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
